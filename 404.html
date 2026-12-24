@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00205B">
+<title>机号未登记 | 河北鹰览自动化科技有限公司</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:#EDF1F6;font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;color:#13253C;display:flex;align-items:center;justify-content:center;padding:24px}
+  .box{background:#fff;max-width:420px;width:100%;border-top:3px solid #00205B;box-shadow:0 1px 2px rgba(17,37,60,.06),0 18px 40px -28px rgba(17,37,60,.45);padding:34px 28px 30px}
+  .eyebrow{font-size:8.5px;letter-spacing:.22em;color:#117E9E;text-transform:uppercase}
+  h1{font-size:22px;margin:10px 0 12px;color:#00205B;font-weight:700}
+  p{font-size:13.5px;line-height:1.8;color:#55677C;margin:0 0 8px}
+  .id{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#00205B;background:#F3F6FA;border:1px solid #DFE5ED;border-radius:4px;padding:2px 7px;word-break:break-all}
+  .ft{margin-top:22px;font-size:10.5px;color:#7A8797}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="eyebrow">Product Identity &nbsp;·&nbsp; 产品身份卡</div>
+  <h1>机号未登记</h1>
+  <p>地址里的机号 <span class="id" id="want">—</span> 不在登记范围内。</p>
+  <p>可能二维码对应的不是这一台，或该机尚未录入。请核对铭牌上的机号，或与本厂联系核实，不要以其他页面信息作为验收依据。</p>
+  <div class="ft">河北鹰览自动化科技有限公司 · EAGLE CAST</div>
+</main>
+<script>
+(function () {
+  var IDS = ["60v320", "30v616", "30v509", "18H310", "60v303", "WT60V501", "80V411", "160v404", "WT60V516", "YLZJWT60V302", "WT60V306", "YLZJ30V617", "YLZJ30V618", "YLZJ30V619", "YLZJ30V620", "YLZJ30V621", "YLZJ30V622", "YLZJ100V502", "YLZJ18H307"];
+  var p = location.pathname;
+  while (p.length > 1 && p.charAt(p.length - 1) === '/') p = p.slice(0, -1);
+  var cut = p.lastIndexOf('/');
+  var want = '';
+  try { want = decodeURIComponent(p.slice(cut + 1)); } catch (e) {}
+  for (var i = 0; i < IDS.length; i++) {
+    if (IDS[i].toLowerCase() === want.toLowerCase()) {
+      location.replace(p.slice(0, cut + 1) + encodeURIComponent(IDS[i]) + '/');
+      return;
+    }
+  }
+  document.getElementById('want').textContent = want || '（空）';
+})();
+</script>
+</body>
+</html>
